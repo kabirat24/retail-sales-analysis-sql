@@ -1,1 +1,36 @@
-
+select count (*)  FROM orders;
+select count(*) from customers;
+SELECT count (*) FROM products;
+SELECT Order_ID, count(*) as duplicate from orders GROUP by Order_ID HAVING count(*) >1;
+SELECT Product_ID,count(*) as duplicate from products GROUP by Product_ID HAVING count(*)>1;
+SELECT Customer_ID,count(*) as duplicate from customers GROUP by Customer_ID HAVING count(*)>1;
+SELECT sum(case when Customer_ID is null then 1 else 0 end) as missing_customer_id, sum (CASE when Customer_Name is null then 1 else 0 end) as missing_customer_name, sum (case when segment is null then 1 else 0 end) as missing_segment,sum(case when city is null then 1 else 0 end) as missimg_city,sum(case when region is null then 1 else 0 end) as missing_region from customers;
+select sum(case when Order_ID is null then 1 else 0 end) as missing_order_id,sum( CASE when Order_Date is null then 1 else 0 end) as missing_order_date ,sum (case when Discount is null then 1 else 0 end) as missing_discoun, sum( case when Product_ID is null then 1 else 0 end) as missing_product_id, sum(case when profit is null then 1 else 0 end) as missing_profit,sum(case when quantity is null then 1 else 0 end ) as missing_quantity,sum(case when sales is null then 1 else 0 end) as missing_sales from orders;
+select sum( case when Product_Name is null then 1 else 0 end) as missing_product_name, sum (case when Category is null then 1 else 0 end) as missing_category, sum(case when Unit_Cost is null then 1 else 0 end) as missing_unit_cost, sum( case when Unit_Price is null then 1 else 0 end) as missing_unit_price from products;
+select Quantity FROM orders where Quantity <0;
+select sales from orders where sales <0;
+select Discount FROM orders WHERE Discount <0 or Discount>1;
+SELECT  sum(sales) as total_revenue from orders;
+select sum(profit) as total_profit from orders;
+SELECT count(*) as number_of_orders from orders;
+select avg(sales) as average_order_value from orders;
+select sum(quantity) as total_quantity_sold from orders;
+select products.Category,sum(orders.sales) as total_revenue,sum ( orders.Quantity) as total_quantity,sum ( orders.Profit) as total_profit from products left join orders on products.Product_ID=orders.Product_ID group by Category order by sum( orders.sales) desc ;
+select customers.Region,sum(orders.sales) as total_revenue,sum ( orders.Profit) as total_profit,count ( orders.Order_ID) as number_of_orders, avg (orders.Sales) as average_sales from customers left join orders on customers.Customer_ID=orders.Customer_ID group by Region ;
+SELECT products.Product_Name , sum (orders.Sales) as total_revenue ,sum (orders.Profit) as total_profit, sum (orders.Quantity) as total_quanity from products left join orders on products.Product_ID= orders.Product_ID group by Product_Name order by sum (orders.Sales) desc limit 5;
+SELECT customers.Customer_Name,sum (orders.Sales) as total_amount_spent, sum (orders.Quantity) as total_quantity, count (orders.Order_ID) as number_sold from customers left join orders on customers.Customer_ID=orders.Customer_ID group by Customer_Name order by sum (orders.Sales) desc limit 5 ;
+SELECT CAST(substr( Order_Date,1,instr(order_date,'/')-1) as INTEGER) as sales_month, CAST(substr(order_date,-4) as INTEGER) as sales_year, sum(sales) as total_revenue, sum(profit) as total_profit from orders group by sales_year,sales_month order by sales_year,sales_month;
+SELECT products.Category,sum( orders.Profit) as total_profit,sum(orders.sales) as total_revenue,100.0*sum (orders.Profit)/sum (orders.Sales) as profit_margin from products left join orders on orders.Product_ID= products.Product_ID group by Category order by profit_margin desc;
+SELECT Discount, sum(Profit) as total_revenue, sum(Sales) as total_profit ,round( 100.00 * sum(profit) /sum(Sales) ,2) as profit_margin from orders group by Discount order by Discount DESC;
+SELECT customers.segment,sum (orders.Sales) as total_revenue,sum (orders.Profit) as total_profit from customers left join orders on orders.Customer_ID=customers.Customer_ID group by Segment;
+SELECT customers.Customer_Name,count(orders.Order_ID) as numbers_of_orders,sum(orders.sales) as total_revenue from customers left join orders on orders.Customer_ID=customers.Customer_ID  group by Customer_Name having count (orders.Order_ID) >1;
+SELECT products.Product_Name,count(orders.Quantity) as number_sold from products left join orders on orders.Product_ID = products.Product_ID group by Product_Name order by count (orders.Quantity) desc limit 5;
+WITH REGIONAL_CATEGORY AS ( SELECT customers.Region ,products.Category,SUM (orders.Sales) AS TOTAL_REVENUE FROM orders 
+JOIN customers ON orders.Customer_ID= customers.Customer_ID JOIN products ON orders.Product_ID= products.Product_ID
+ GROUP BY products.Category, customers.Region) , RANKED_CATEGORY AS 
+ ( SELECT REGION, Category, TOTAL_REVENUE ,rank() OVER (PARTITION BY REGION ORDER BY TOTAL_REVENUE DESC ) 
+ AS CATEGORY_RANK FROM REGIONAL_CATEGORY )
+SELECT * FROM RANKED_CATEGORY WHERE CATEGORY_RANK = 1 ORDER BY REGION; 
+select Order_ID,Sales,Profit FROM orders WHERE Profit > 150000 ORDER by Profit DESC;
+WITH product_profit as (SELECT products.Product_Name,sum(orders.Profit) as total_profit from orders join products on orders.Product_ID = products.Product_ID group by products.Product_Name) SELECT Product_Name,total_profit, case when total_profit > 1500000 then 'high_profit' when total_profit BETWEEN  500000 AND 1500000 then 'medium_profit' ELSE 'low_profit'  END as  product_profitability_classificaion from product_profit; 
+WITH order_classification as ( SELECT Order_ID,Sales,CASE WHEN sales > 500000 then 'high_value' when sales between 200000 and 500000 then 'medium_value ' else 'low_value' end as order_category FROM orders) SELECT order_category ,count(Order_ID) as number_of_orders,sum(sales) as total_revenue from order_classification group by order_category order by sum(sales) desc;
