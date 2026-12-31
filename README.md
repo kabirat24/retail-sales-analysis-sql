@@ -44,7 +44,7 @@ The analysis covers:
 10. Repeat customer analysis
 11. Best-selling products by quantity
 12. Regional product performance
-13. Customer segment performance
+13. High-profit order analysis
 14. Product profitability classification
 15. Order value classification
 
