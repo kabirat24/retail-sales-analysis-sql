@@ -17,13 +17,21 @@ select sum(profit) as total_profit from orders;
 SELECT count(*) as number_of_orders from orders;
 select avg(sales) as average_order_value from orders;
 select sum(quantity) as total_quantity_sold from orders;
+-- 3. PRODUCT CATEGORY PERFORMANCE
 select products.Category,sum(orders.sales) as total_revenue,sum ( orders.Quantity) as total_quantity,sum ( orders.Profit) as total_profit from products left join orders on products.Product_ID=orders.Product_ID group by Category order by sum( orders.sales) desc ;
+-- 4. REGIONAL SALES PERFORMANCE 
 select customers.Region,sum(orders.sales) as total_revenue,sum ( orders.Profit) as total_profit,count ( orders.Order_ID) as number_of_orders, avg (orders.Sales) as average_sales from customers left join orders on customers.Customer_ID=orders.Customer_ID group by Region ;
+--5. TOP PERFORMING PRODUCT BY REVENUE
 SELECT products.Product_Name , sum (orders.Sales) as total_revenue ,sum (orders.Profit) as total_profit, sum (orders.Quantity) as total_quanity from products left join orders on products.Product_ID= orders.Product_ID group by Product_Name order by sum (orders.Sales) desc limit 5;
+--6. TOP CUSTOMERS BY SPENDING
 SELECT customers.Customer_Name,sum (orders.Sales) as total_amount_spent, sum (orders.Quantity) as total_quantity, count (orders.Order_ID) as number_sold from customers left join orders on customers.Customer_ID=orders.Customer_ID group by Customer_Name order by sum (orders.Sales) desc limit 5 ;
+--7. MONTHLY SALES PERFORMANCE
 SELECT CAST(substr( Order_Date,1,instr(order_date,'/')-1) as INTEGER) as sales_month, CAST(substr(order_date,-4) as INTEGER) as sales_year, sum(sales) as total_revenue, sum(profit) as total_profit from orders group by sales_year,sales_month order by sales_year,sales_month;
+--8. PROFIT MARGIN BY PRODUCT CATEGORY
 SELECT products.Category,sum( orders.Profit) as total_profit,sum(orders.sales) as total_revenue,100.0*sum (orders.Profit)/sum (orders.Sales) as profit_margin from products left join orders on orders.Product_ID= products.Product_ID group by Category order by profit_margin desc;
+--9. DISCOUNT IMPACT ANALYSIS
 SELECT Discount, sum(Profit) as total_revenue, sum(Sales) as total_profit ,round( 100.00 * sum(profit) /sum(Sales) ,2) as profit_margin from orders group by Discount order by Discount DESC;
+--10. CUSTOMER SEGMENT ANALYSIS
 SELECT customers.segment,sum (orders.Sales) as total_revenue,sum (orders.Profit) as total_profit from customers left join orders on orders.Customer_ID=customers.Customer_ID group by Segment;
 SELECT customers.Customer_Name,count(orders.Order_ID) as numbers_of_orders,sum(orders.sales) as total_revenue from customers left join orders on orders.Customer_ID=customers.Customer_ID  group by Customer_Name having count (orders.Order_ID) >1;
 SELECT products.Product_Name,count(orders.Quantity) as number_sold from products left join orders on orders.Product_ID = products.Product_ID group by Product_Name order by count (orders.Quantity) desc limit 5;
