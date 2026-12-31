@@ -34,6 +34,7 @@ SELECT Discount, sum(Profit) as total_revenue, sum(Sales) as total_profit ,round
 --10. CUSTOMER SEGMENT ANALYSIS
 SELECT customers.segment,sum (orders.Sales) as total_revenue,sum (orders.Profit) as total_profit from customers left join orders on orders.Customer_ID=customers.Customer_ID group by Segment;
 SELECT customers.Customer_Name,count(orders.Order_ID) as numbers_of_orders,sum(orders.sales) as total_revenue from customers left join orders on orders.Customer_ID=customers.Customer_ID  group by Customer_Name having count (orders.Order_ID) >1;
+--11. BEST SELLING PRODUCT BY QUANTITY
 SELECT products.Product_Name,count(orders.Quantity) as number_sold from products left join orders on orders.Product_ID = products.Product_ID group by Product_Name order by count (orders.Quantity) desc limit 5;
 WITH REGIONAL_CATEGORY AS ( SELECT customers.Region ,products.Category,SUM (orders.Sales) AS TOTAL_REVENUE FROM orders 
 JOIN customers ON orders.Customer_ID= customers.Customer_ID JOIN products ON orders.Product_ID= products.Product_ID
