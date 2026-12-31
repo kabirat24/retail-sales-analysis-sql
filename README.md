@@ -76,6 +76,9 @@ Business Recommendations
 - Develop strategies to encourage customers to make higher-value purchases.
 - Strengthen sales activities in regions with lower revenue.
 - Monitor discounts to understand their effect on profitability.
+- ## SQL Queries
+
+[View the SQL analysis and queries](./retail-sales-analysis-sql)
 
 Conclusion
 
