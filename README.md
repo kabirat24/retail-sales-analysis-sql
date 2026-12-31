@@ -17,10 +17,10 @@ Dataset Description
 
 The project uses three related tables:
 
-Table| Description
-Orders| Contains order dates, customer IDs, product IDs, quantity, sales, discounts and profit.
-Customers| Contains customer names, segments, cities and regions.
-Products| Contains product names, categories, unit prices and unit costs.
+Table              Description
+Orders             Contains order dates, customer IDs, product IDs, quantity, sales, discounts and profit.
+Customers           Contains customer names, segments, cities and regions.
+Products            Contains product names, categories, unit prices and unit costs.
 
 Dataset size:
 
