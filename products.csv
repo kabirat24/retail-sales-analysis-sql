@@ -1,0 +1,16 @@
+﻿Product_ID,Product_Name,Category,Unit_Price,Unit_Cost
+P001,Laptop,Technology,420000,330000
+P002,Smartphone,Technology,280000,215000
+P003,Monitor,Technology,115000,85000
+P004,Keyboard,Accessories,18000,10500
+P005,Mouse,Accessories,12000,6500
+P006,Office Chair,Furniture,95000,65000
+P007,Office Desk,Furniture,160000,118000
+P008,Printer,Technology,135000,99000
+P009,Notebook Pack,Stationery,8500,4200
+P010,Pen Set,Stationery,5000,2100
+P011,Bookshelf,Furniture,125000,90000
+P012,USB Drive,Accessories,9000,4800
+P013,Headphones,Accessories,35000,22000
+P014,Tablet,Technology,190000,145000
+P015,Desk Lamp,Furniture,22000,13000
