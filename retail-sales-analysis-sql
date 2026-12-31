@@ -33,15 +33,20 @@ SELECT products.Category,sum( orders.Profit) as total_profit,sum(orders.sales) a
 SELECT Discount, sum(Profit) as total_revenue, sum(Sales) as total_profit ,round( 100.00 * sum(profit) /sum(Sales) ,2) as profit_margin from orders group by Discount order by Discount DESC;
 --10. CUSTOMER SEGMENT ANALYSIS
 SELECT customers.segment,sum (orders.Sales) as total_revenue,sum (orders.Profit) as total_profit from customers left join orders on orders.Customer_ID=customers.Customer_ID group by Segment;
+--11. REPEAT CUSTOMER ANALYSIS
 SELECT customers.Customer_Name,count(orders.Order_ID) as numbers_of_orders,sum(orders.sales) as total_revenue from customers left join orders on orders.Customer_ID=customers.Customer_ID  group by Customer_Name having count (orders.Order_ID) >1;
---11. BEST SELLING PRODUCT BY QUANTITY
+--12. BEST SELLING PRODUCT BY QUANTITY
 SELECT products.Product_Name,count(orders.Quantity) as number_sold from products left join orders on orders.Product_ID = products.Product_ID group by Product_Name order by count (orders.Quantity) desc limit 5;
+--13. REGIONAL PRODUCT PERFORMANCE
 WITH REGIONAL_CATEGORY AS ( SELECT customers.Region ,products.Category,SUM (orders.Sales) AS TOTAL_REVENUE FROM orders 
 JOIN customers ON orders.Customer_ID= customers.Customer_ID JOIN products ON orders.Product_ID= products.Product_ID
  GROUP BY products.Category, customers.Region) , RANKED_CATEGORY AS 
  ( SELECT REGION, Category, TOTAL_REVENUE ,rank() OVER (PARTITION BY REGION ORDER BY TOTAL_REVENUE DESC ) 
  AS CATEGORY_RANK FROM REGIONAL_CATEGORY )
 SELECT * FROM RANKED_CATEGORY WHERE CATEGORY_RANK = 1 ORDER BY REGION; 
+--14. HIGH ORDER CATEGORY
 select Order_ID,Sales,Profit FROM orders WHERE Profit > 150000 ORDER by Profit DESC;
+--15. PRODUCT PROFITABILITY CLASSIFICATION
 WITH product_profit as (SELECT products.Product_Name,sum(orders.Profit) as total_profit from orders join products on orders.Product_ID = products.Product_ID group by products.Product_Name) SELECT Product_Name,total_profit, case when total_profit > 1500000 then 'high_profit' when total_profit BETWEEN  500000 AND 1500000 then 'medium_profit' ELSE 'low_profit'  END as  product_profitability_classificaion from product_profit; 
+--16. ORDER VALUE CLASSIFICATION
 WITH order_classification as ( SELECT Order_ID,Sales,CASE WHEN sales > 500000 then 'high_value' when sales between 200000 and 500000 then 'medium_value ' else 'low_value' end as order_category FROM orders) SELECT order_category ,count(Order_ID) as number_of_orders,sum(sales) as total_revenue from order_classification group by order_category order by sum(sales) desc;
